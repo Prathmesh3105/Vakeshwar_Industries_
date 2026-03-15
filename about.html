@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="About Vakeshwar Industries – Precision Engineering & Machining firm in 5 Star MIDC Kagal, Kolhapur, Maharashtra."/>
+  <title>About Us | Vakeshwar Industries</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    /* ── PAGE-SPECIFIC STYLES ── */
+
+    /* Hero Banner */
+    .page-hero {
+      min-height: 38vh;
+      display: flex;
+      align-items: flex-end;
+      padding: calc(var(--nav-h) + 60px) 24px 60px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0a0e14 0%, #0d1822 60%, #0a0e14 100%);
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(232,160,32,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232,160,32,0.06) 1px, transparent 1px);
+      background-size: 50px 50px;
+      mask-image: radial-gradient(ellipse 70% 80% at 20% 50%, black, transparent);
+    }
+    .page-hero-accent {
+      position: absolute;
+      right: -80px; top: -80px;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,160,32,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .page-hero .container { position: relative; z-index: 2; }
+    .page-hero-breadcrumb {
+      display: flex; align-items: center; gap: 8px;
+      font-family: var(--font-condensed);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--clr-grey);
+      margin-bottom: 16px;
+    }
+    .page-hero-breadcrumb a { color: var(--clr-accent); transition: opacity 0.2s; }
+    .page-hero-breadcrumb a:hover { opacity: 0.8; }
+    .page-hero-breadcrumb i { font-size: 0.6rem; }
+    .page-hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      color: var(--clr-white);
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+    .page-hero-title span { color: var(--clr-accent); }
+    .page-hero-sub {
+      margin-top: 12px;
+      font-size: 1rem;
+      color: var(--clr-grey-light);
+      max-width: 500px;
+    }
+
+    /* ── ABOUT INTRO ── */
+    .about-intro { background: var(--clr-bg-alt); }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .intro-text .section-label { margin-bottom: 12px; }
+    .intro-text h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      color: var(--clr-white);
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+    .intro-text p {
+      color: var(--clr-grey-light);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 18px;
+    }
+    .intro-text p strong { color: var(--clr-white); }
+
+    .intro-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 36px;
+    }
+    .istat {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      text-align: center;
+      transition: border-color var(--transition);
+    }
+    .istat:hover { border-color: rgba(232,160,32,0.3); }
+    .istat-num {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      color: var(--clr-accent);
+      line-height: 1;
+      display: block;
+    }
+    .istat-lbl {
+      font-family: var(--font-condensed);
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--clr-grey);
+      display: block;
+      margin-top: 5px;
+    }
+
+    /* Intro visual */
+    .intro-visual { position: relative; }
+    .intro-img-main {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-lg);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 12px;
+      color: var(--clr-grey);
+      overflow: hidden;
+      position: relative;
+    }
+    .intro-img-main::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(232,160,32,0.04), rgba(30,111,200,0.04));
+    }
+    .intro-img-main i { font-size: 3rem; color: rgba(255,255,255,0.06); }
+    .intro-img-main span { font-family: var(--font-condensed); font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; }
+    .intro-img-main small { font-size: 0.75rem; color: var(--clr-surface-2); }
+
+    .img-corner-badge {
+      position: absolute;
+      bottom: -18px; right: -18px;
+      background: var(--clr-accent);
+      color: #000;
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(232,160,32,0.3);
+    }
+    .img-corner-badge strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 1;
+    }
+    .img-corner-badge span {
+      font-family: var(--font-condensed);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    /* ── COMPANY DETAILS ── */
+    .company-details { background: var(--clr-bg); }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 16px;
+    }
+    .detail-card {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+    .detail-card:hover { transform: translateY(-5px); border-color: rgba(232,160,32,0.25); }
+    .detail-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--clr-accent), var(--clr-blue));
+    }
+    .dc-icon {
+      width: 50px; height: 50px;
+      background: var(--clr-accent-glow);
+      color: var(--clr-accent);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 18px;
+    }
+    .detail-card h3 {
+      font-family: var(--font-condensed);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--clr-white);
+      margin-bottom: 10px;
+    }
+    .detail-card p, .detail-card a {
+      font-size: 0.9rem;
+      color: var(--clr-grey-light);
+      line-height: 1.7;
+    }
+    .detail-card a { color: var(--clr-accent); }
+
+    /* ── MISSION / VISION ── */
+    .mission-section { background: var(--clr-bg-alt); }
+
+    .mv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+    .mv-card {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-lg);
+      padding: 44px 36px;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition);
+    }
+    .mv-card:hover { transform: translateY(-4px); }
+    .mv-card.mission { border-color: rgba(232,160,32,0.25); }
+    .mv-card.vision  { border-color: rgba(30,111,200,0.25); }
+    .mv-bg-text {
+      position: absolute;
+      bottom: -20px; right: -10px;
+      font-family: var(--font-display);
+      font-size: 7rem;
+      color: rgba(255,255,255,0.025);
+      line-height: 1;
+      user-select: none;
+    }
+    .mv-icon {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 22px;
+    }
+    .mission .mv-icon { background: var(--clr-accent-glow); color: var(--clr-accent); }
+    .vision  .mv-icon { background: rgba(30,111,200,0.12); color: var(--clr-blue-light); }
+    .mv-card h3 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+    }
+    .mission h3 { color: var(--clr-accent); }
+    .vision  h3 { color: var(--clr-blue-light); }
+    .mv-card p { font-size: 0.95rem; color: var(--clr-grey-light); line-height: 1.8; }
+
+    /* ── TEAM ── */
+    .team-section { background: var(--clr-bg); }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+    .team-card {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-lg);
+      padding: 40px 28px;
+      text-align: center;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+    .team-card:hover { transform: translateY(-6px); border-color: rgba(232,160,32,0.3); }
+    .team-avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: var(--clr-accent-glow);
+      border: 2px solid rgba(232,160,32,0.3);
+      color: var(--clr-accent);
+      font-size: 1.8rem;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .team-card h3 {
+      font-family: var(--font-condensed);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--clr-white);
+      margin-bottom: 5px;
+    }
+    .team-role {
+      font-family: var(--font-condensed);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--clr-accent);
+      margin-bottom: 16px;
+      display: block;
+    }
+    .team-contact a {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.88rem;
+      color: var(--clr-grey-light);
+      border: 1px solid var(--clr-border);
+      border-radius: 100px;
+      padding: 6px 16px;
+      transition: all var(--transition);
+    }
+    .team-contact a:hover { border-color: var(--clr-accent); color: var(--clr-accent); }
+    .team-contact a i { font-size: 0.8rem; }
+
+    /* ── VALUES ── */
+    .values-section { background: var(--clr-bg-alt); }
+    .values-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .value-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      transition: border-color var(--transition);
+    }
+    .value-item:hover { border-color: rgba(232,160,32,0.2); }
+    .val-icon {
+      width: 38px; height: 38px; flex-shrink: 0;
+      background: var(--clr-accent-glow);
+      color: var(--clr-accent);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+    }
+    .val-text h4 {
+      font-family: var(--font-condensed);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--clr-white);
+      margin-bottom: 4px;
+    }
+    .val-text p { font-size: 0.82rem; color: var(--clr-grey); line-height: 1.55; }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:900px){
+      .intro-grid { grid-template-columns: 1fr; gap: 40px; }
+      .img-corner-badge { right: 0; bottom: -16px; }
+      .details-grid { grid-template-columns: 1fr 1fr; }
+      .mv-grid { grid-template-columns: 1fr; }
+    }
+    @media(max-width:600px){
+      .details-grid { grid-template-columns: 1fr; }
+      .intro-stats  { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header id="navbar">
+    <nav class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-v">V</span>
+        <span class="logo-text">AKESHWAR<br><small>INDUSTRIES</small></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html"    class="nav-link">Home</a></li>
+        <li><a href="about.html"    class="nav-link active">About</a></li>
+        <li><a href="machinery.html" class="nav-link">Machinery</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="why-us.html"   class="nav-link">Why Us</a></li>
+        <li><a href="contact.html"  class="nav-link cta-nav">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero-accent"></div>
+    <div class="container">
+      <div class="page-hero-breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>About Us</span>
+      </div>
+      <h1 class="page-hero-title">About <span>Vakeshwar</span></h1>
+      <p class="page-hero-sub">Built on decades of craftsmanship, driven by modern precision engineering.</p>
+    </div>
+  </section>
+
+  <!-- ABOUT INTRO -->
+  <section class="section about-intro">
+    <div class="container">
+      <div class="intro-grid">
+        <div class="intro-text reveal">
+          <div class="section-label">— WHO WE ARE</div>
+          <h2>Precision<br><span class="accent">Engineering</span><br>Since Day One</h2>
+          <p>
+            <strong>Vakeshwar Industries</strong> is a dedicated precision engineering and machining enterprise located at the heart of Kolhapur's most prestigious industrial address — <strong>Plot No-A-250, 5 Star MIDC Kagal</strong>.
+          </p>
+          <p>
+            We provide contract machining and job work services to manufacturers, OEMs, and engineering companies across Maharashtra. Our facility handles a wide range of machining operations — from CNC/VMC milling to lathe turning, drilling, and the production of custom industrial components.
+          </p>
+          <p>
+            Our team of skilled machinists brings hands-on expertise and a commitment to quality that ensures every component that leaves our shop floor meets your exact specifications — dimensionally and functionally.
+          </p>
+          <div class="intro-stats">
+            <div class="istat">
+              <span class="istat-num">5</span>
+              <span class="istat-lbl">Machines</span>
+            </div>
+            <div class="istat">
+              <span class="istat-num">VMC</span>
+              <span class="istat-lbl">CNC Capability</span>
+            </div>
+            <div class="istat">
+              <span class="istat-num">5★</span>
+              <span class="istat-lbl">MIDC Location</span>
+            </div>
+            <div class="istat">
+              <span class="istat-num">MH</span>
+              <span class="istat-lbl">Maharashtra Based</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="intro-visual reveal">
+          <div class="intro-img-main">
+            <i class="fas fa-industry"></i>
+            <span>Factory Image</span>
+            <small>Replace with actual photo</small>
+            <div class="img-corner-badge">
+              <strong>5★</strong>
+              <span>MIDC Kagal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPANY DETAILS -->
+  <section class="section company-details">
+    <div class="container">
+      <div class="section-label reveal">— COMPANY INFORMATION</div>
+      <h2 class="section-title reveal">Our <span class="accent">Details</span></h2>
+      <div class="details-grid reveal">
+        <div class="detail-card">
+          <div class="dc-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <h3>Factory & Office</h3>
+          <p>Plot No-A-250, 5 Star MIDC Kagal,<br/>Kolhapur – 416236,<br/>Maharashtra, India</p>
+        </div>
+        <div class="detail-card">
+          <div class="dc-icon"><i class="fas fa-phone-alt"></i></div>
+          <h3>Contact Numbers</h3>
+          <p>
+            <a href="tel:7744801616">+91 77448 01616</a><br/>
+            <a href="tel:8398389999">+91 83983 89999</a>
+          </p>
+        </div>
+        <div class="detail-card">
+          <div class="dc-icon"><i class="fas fa-envelope"></i></div>
+          <h3>Email Address</h3>
+          <p><a href="mailto:Vakeshwarindustries99@gmail.com">Vakeshwarindustries99@gmail.com</a></p>
+        </div>
+        <div class="detail-card">
+          <div class="dc-icon"><i class="fas fa-file-invoice"></i></div>
+          <h3>GST Number</h3>
+          <p>27HXKPK7797G1ZJ</p>
+        </div>
+        <div class="detail-card">
+          <div class="dc-icon"><i class="fas fa-industry"></i></div>
+          <h3>Industry Type</h3>
+          <p>Precision Engineering &<br/>Industrial Machining</p>
+        </div>
+        <div class="detail-card">
+          <div class="dc-icon"><i class="fas fa-map-pin"></i></div>
+          <h3>Location Zone</h3>
+          <p>5 Star MIDC Industrial Zone,<br/>Kagal, Kolhapur District</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION & VISION -->
+  <section class="section mission-section">
+    <div class="container">
+      <div class="section-label reveal">— OUR PURPOSE</div>
+      <h2 class="section-title reveal">Mission &amp; <span class="accent">Vision</span></h2>
+      <div class="mv-grid reveal">
+        <div class="mv-card mission">
+          <div class="mv-bg-text">MISSION</div>
+          <div class="mv-icon"><i class="fas fa-bullseye"></i></div>
+          <h3>Our Mission</h3>
+          <p>To deliver precision-engineered components and machining services that consistently exceed client expectations — through the use of modern machinery, skilled operators, and an unwavering commitment to dimensional accuracy and surface quality.</p>
+          <p style="margin-top:14px">We aim to be the most reliable machining partner for industries in the Kolhapur region and beyond.</p>
+        </div>
+        <div class="mv-card vision">
+          <div class="mv-bg-text">VISION</div>
+          <div class="mv-icon"><i class="fas fa-binoculars"></i></div>
+          <h3>Our Vision</h3>
+          <p>To grow into a comprehensive precision engineering hub recognised across Maharashtra for quality, capability, and customer service — expanding our machining capacity, workforce skills, and industry reach while maintaining the values of integrity and craftsmanship.</p>
+          <p style="margin-top:14px">Future goals include certifications, expanded capacity, and a dedicated QC lab.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section team-section">
+    <div class="container">
+      <div class="section-label reveal">— OUR PEOPLE</div>
+      <h2 class="section-title center reveal">Meet the <span class="accent">Team</span></h2>
+      <div class="team-grid reveal">
+        <div class="team-card">
+          <div class="team-avatar"><i class="fas fa-user-tie"></i></div>
+          <h3>Shri Abhijeet Khatkar</h3>
+          <span class="team-role">Director / Key Contact</span>
+          <p style="font-size:0.86rem;color:var(--clr-grey);margin-bottom:16px">Leads business development, client relations, and oversees daily manufacturing operations at the Kagal facility.</p>
+          <div class="team-contact">
+            <a href="tel:7744801616"><i class="fas fa-phone-alt"></i> +91 77448 01616</a>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar"><i class="fas fa-user-cog"></i></div>
+          <h3>Shri Ranjeet Khatkar</h3>
+          <span class="team-role">Director / Operations</span>
+          <p style="font-size:0.86rem;color:var(--clr-grey);margin-bottom:16px">Manages shop floor operations, quality control, machine maintenance scheduling, and technical execution of machining projects.</p>
+          <div class="team-contact">
+            <a href="tel:8398389999"><i class="fas fa-phone-alt"></i> +91 83983 89999</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="section values-section">
+    <div class="container">
+      <div class="section-label reveal">— WHAT WE STAND FOR</div>
+      <h2 class="section-title center reveal">Our Core <span class="accent">Values</span></h2>
+      <div class="values-list reveal">
+        <div class="value-item">
+          <div class="val-icon"><i class="fas fa-star"></i></div>
+          <div class="val-text">
+            <h4>Quality</h4>
+            <p>No compromises. Every part meets specification before it leaves our floor.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="val-icon"><i class="fas fa-handshake"></i></div>
+          <div class="val-text">
+            <h4>Integrity</h4>
+            <p>Transparent pricing, honest timelines, and genuine communication.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="val-icon"><i class="fas fa-clock"></i></div>
+          <div class="val-text">
+            <h4>Punctuality</h4>
+            <p>Your deadlines are our deadlines. We plan and deliver on time.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="val-icon"><i class="fas fa-lightbulb"></i></div>
+          <div class="val-text">
+            <h4>Innovation</h4>
+            <p>Continuous improvement in processes, tooling, and workflow efficiency.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="logo-v">V</span><span class="logo-text">AKESHWAR<br><small>INDUSTRIES</small></span>
+          </div>
+          <p>Precision engineering and machining solutions from the heart of Kolhapur's industrial corridor.</p>
+          <div class="footer-social">
+            <a href="mailto:Vakeshwarindustries99@gmail.com"><i class="fas fa-envelope"></i></a>
+            <a href="tel:7744801616"><i class="fas fa-phone-alt"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="machinery.html">Machinery</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="why-us.html">Why Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-services">
+          <h4>Services</h4>
+          <ul>
+            <li>CNC / VMC Machining</li>
+            <li>Lathe Turning</li>
+            <li>Precision Machining</li>
+            <li>Drilling & Fabrication</li>
+            <li>Custom Components</li>
+            <li>Reverse Engineering</li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p><i class="fas fa-map-marker-alt"></i> Plot No-A-250, 5 Star MIDC Kagal, Kolhapur – 416236</p>
+          <p><i class="fas fa-phone-alt"></i> <a href="tel:7744801616">+91 77448 01616</a></p>
+          <p><i class="fas fa-phone-alt"></i> <a href="tel:8398389999">+91 83983 89999</a></p>
+          <p><i class="fas fa-envelope"></i> <a href="mailto:Vakeshwarindustries99@gmail.com">Vakeshwarindustries99@gmail.com</a></p>
+          <p><i class="fas fa-file-invoice"></i> GST: 27HXKPK7797G1ZJ</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2025 Vakeshwar Industries. All Rights Reserved.</p>
+        <p class="footer-made">Precision Engineered in Maharashtra 🇮🇳</p>
+      </div>
+    </div>
+  </footer>
+
+  <button id="backToTop" class="back-to-top"><i class="fas fa-chevron-up"></i></button>
+  <script src="js/script.js"></script>
+</body>
+</html>

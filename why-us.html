@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Why Choose Vakeshwar Industries – Quality, Skilled Team, Modern Machinery, Timely Delivery, Competitive Pricing. MIDC Kagal, Kolhapur."/>
+  <title>Why Choose Us | Vakeshwar Industries</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+
+    .page-hero {
+      min-height:38vh; display:flex; align-items:flex-end;
+      padding:calc(var(--nav-h) + 60px) 24px 60px;
+      position:relative; overflow:hidden;
+      background:linear-gradient(135deg,#0a0e14 0%,#0d1822 60%,#0a0e14 100%);
+    }
+    .page-hero::before {
+      content:''; position:absolute; inset:0;
+      background-image:
+        linear-gradient(rgba(232,160,32,0.05) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(232,160,32,0.05) 1px,transparent 1px);
+      background-size:55px 55px;
+      mask-image:radial-gradient(ellipse 70% 80% at 20% 50%,black,transparent);
+    }
+    .page-hero-accent {
+      position:absolute; right:-60px; bottom:-60px;
+      width:420px; height:420px; border-radius:50%;
+      background:radial-gradient(circle,rgba(232,160,32,0.07) 0%,transparent 70%);
+      pointer-events:none;
+    }
+    .page-hero .container { position:relative; z-index:2; }
+    .page-hero-breadcrumb {
+      display:flex; align-items:center; gap:8px;
+      font-family:var(--font-condensed); font-size:0.75rem;
+      letter-spacing:0.2em; text-transform:uppercase; color:var(--clr-grey); margin-bottom:16px;
+    }
+    .page-hero-breadcrumb a { color:var(--clr-accent); }
+    .page-hero-breadcrumb i { font-size:0.6rem; }
+    .page-hero-title {
+      font-family:var(--font-display); font-size:clamp(3rem,8vw,5.5rem);
+      color:var(--clr-white); letter-spacing:0.04em; line-height:1;
+    }
+    .page-hero-title span { color:var(--clr-accent); }
+    .page-hero-sub { margin-top:12px; font-size:1rem; color:var(--clr-grey-light); max-width:500px; }
+
+    /* INTRO STATEMENT */
+    .why-statement { background:var(--clr-bg-alt); }
+    .statement-inner {
+      max-width:800px; margin:0 auto; text-align:center;
+    }
+    .statement-inner blockquote {
+      font-family:var(--font-display); font-size:clamp(2rem,5vw,3.2rem);
+      color:var(--clr-white); line-height:1.2; margin-bottom:24px;
+    }
+    .statement-inner blockquote span { color:var(--clr-accent); }
+    .statement-inner p { font-size:1.02rem; color:var(--clr-grey-light); line-height:1.8; }
+
+    /* MAIN ADVANTAGES */
+    .advantages-section { background:var(--clr-bg); }
+
+    .adv-card {
+      display:grid; grid-template-columns:80px 1fr;
+      align-items:start; gap:0;
+      background:var(--clr-surface); border:1px solid var(--clr-border);
+      border-radius:var(--radius-lg); margin-bottom:20px;
+      overflow:hidden; transition:border-color var(--transition), box-shadow var(--transition);
+      position:relative;
+    }
+    .adv-card:hover {
+      border-color:rgba(232,160,32,0.3);
+      box-shadow:0 10px 40px rgba(0,0,0,0.35);
+    }
+
+    .adv-left {
+      background:var(--clr-accent-glow);
+      border-right:1px solid var(--clr-border);
+      display:flex; flex-direction:column; align-items:center;
+      justify-content:flex-start; padding:32px 10px; gap:10px;
+    }
+    .adv-icon { font-size:1.5rem; color:var(--clr-accent); }
+    .adv-num {
+      font-family:var(--font-display); font-size:1rem; color:rgba(232,160,32,0.3);
+      writing-mode:vertical-rl; text-orientation:mixed; letter-spacing:0.1em;
+    }
+
+    .adv-content { padding:32px 40px; }
+    .adv-content h3 {
+      font-family:var(--font-condensed); font-size:1.3rem; font-weight:700;
+      letter-spacing:0.08em; text-transform:uppercase; color:var(--clr-white); margin-bottom:12px;
+    }
+    .adv-content p { font-size:0.93rem; color:var(--clr-grey-light); line-height:1.8; margin-bottom:14px; }
+    .adv-points {
+      display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;
+      padding-top:16px; border-top:1px solid var(--clr-border);
+    }
+    .adv-point {
+      display:inline-flex; align-items:center; gap:7px;
+      font-size:0.78rem; color:var(--clr-grey-light);
+      background:rgba(255,255,255,0.03); border:1px solid var(--clr-border);
+      border-radius:var(--radius); padding:5px 14px;
+    }
+    .adv-point i { color:var(--clr-accent); font-size:0.65rem; }
+
+    /* COMPARISON TABLE */
+    .compare-section { background:var(--clr-bg-alt); }
+    .compare-wrap {
+      background:var(--clr-surface); border:1px solid var(--clr-border);
+      border-radius:var(--radius-lg); overflow:hidden;
+    }
+    .compare-table { width:100%; border-collapse:collapse; }
+    .compare-table th {
+      font-family:var(--font-condensed); font-size:0.78rem; font-weight:700;
+      letter-spacing:0.15em; text-transform:uppercase; padding:18px 24px; text-align:left;
+      border-bottom:1px solid var(--clr-border);
+    }
+    .compare-table th.us { background:rgba(232,160,32,0.08); color:var(--clr-accent); }
+    .compare-table th.them { color:var(--clr-grey); }
+    .compare-table th.feature { color:var(--clr-grey-light); }
+    .compare-table td {
+      padding:14px 24px; font-size:0.88rem;
+      border-bottom:1px solid rgba(255,255,255,0.04);
+    }
+    .compare-table tr:last-child td { border-bottom:none; }
+    .compare-table td.feature-name { font-weight:600; color:var(--clr-grey-light); }
+    .compare-table td.us-val { color:var(--clr-white); }
+    .compare-table td.them-val { color:rgba(255,255,255,0.3); }
+    .check { color:#4de088; }
+    .cross { color:var(--clr-danger); }
+
+    /* NUMBERS SECTION */
+    .numbers-section { background:var(--clr-bg); overflow:hidden; position:relative; }
+    .numbers-bg {
+      position:absolute; inset:0;
+      background:radial-gradient(ellipse 70% 60% at 50% 50%, rgba(232,160,32,0.04) 0%, transparent 70%);
+      pointer-events:none;
+    }
+    .numbers-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:1px; background:var(--clr-border);
+      border:1px solid var(--clr-border); border-radius:var(--radius-lg); overflow:hidden;
+    }
+    .num-item {
+      background:var(--clr-surface); padding:48px 24px; text-align:center;
+      transition:background var(--transition);
+    }
+    .num-item:hover { background:var(--clr-surface-2); }
+    .num-val {
+      font-family:var(--font-display); font-size:3.5rem; color:var(--clr-accent);
+      line-height:1; display:block; margin-bottom:8px;
+    }
+    .num-label {
+      font-family:var(--font-condensed); font-size:0.75rem; font-weight:700;
+      letter-spacing:0.18em; text-transform:uppercase; color:var(--clr-grey);
+    }
+    .num-desc { font-size:0.82rem; color:var(--clr-grey); margin-top:6px; line-height:1.45; }
+
+    /* TESTIMONIAL PLACEHOLDER */
+    .testimonial-section { background:var(--clr-bg-alt); }
+    .test-placeholder {
+      background:var(--clr-surface); border:1px dashed rgba(255,255,255,0.1);
+      border-radius:var(--radius-lg); padding:60px 40px; text-align:center;
+    }
+    .test-placeholder i { font-size:2.5rem; color:rgba(255,255,255,0.08); margin-bottom:16px; display:block; }
+    .test-placeholder h3 {
+      font-family:var(--font-condensed); font-size:1rem; font-weight:700;
+      text-transform:uppercase; letter-spacing:0.15em; color:var(--clr-white); margin-bottom:10px;
+    }
+    .test-placeholder p { font-size:0.88rem; color:var(--clr-grey); max-width:400px; margin:0 auto; }
+
+    /* CTA */
+    .why-cta { background:var(--clr-bg); }
+    .cta-banner {
+      background:linear-gradient(135deg,var(--clr-surface),var(--clr-surface-2));
+      border:1px solid rgba(232,160,32,0.2); border-radius:var(--radius-lg);
+      padding:60px 50px; display:flex; align-items:center;
+      justify-content:space-between; gap:32px; flex-wrap:wrap;
+    }
+    .cta-text h3 { font-family:var(--font-display); font-size:clamp(1.8rem,4vw,2.8rem); color:var(--clr-white); margin-bottom:10px; }
+    .cta-text h3 span { color:var(--clr-accent); }
+    .cta-text p { font-size:0.95rem; color:var(--clr-grey-light); max-width:480px; }
+    .cta-actions { display:flex; gap:16px; flex-wrap:wrap; }
+
+    @media(max-width:700px){
+      .adv-card { grid-template-columns:1fr; }
+      .adv-left { flex-direction:row; border-right:none; border-bottom:1px solid var(--clr-border); padding:16px 24px; }
+      .adv-num { writing-mode:horizontal-tb; }
+      .adv-content { padding:24px 20px; }
+      .cta-banner { padding:36px 24px; }
+      .numbers-grid { grid-template-columns:1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="navbar">
+    <nav class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-v">V</span>
+        <span class="logo-text">AKESHWAR<br><small>INDUSTRIES</small></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html"     class="nav-link">Home</a></li>
+        <li><a href="about.html"     class="nav-link">About</a></li>
+        <li><a href="machinery.html" class="nav-link">Machinery</a></li>
+        <li><a href="services.html"  class="nav-link">Services</a></li>
+        <li><a href="why-us.html"    class="nav-link active">Why Us</a></li>
+        <li><a href="contact.html"   class="nav-link cta-nav">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <section class="page-hero">
+    <div class="page-hero-accent"></div>
+    <div class="container">
+      <div class="page-hero-breadcrumb">
+        <a href="index.html">Home</a><i class="fas fa-chevron-right"></i><span>Why Us</span>
+      </div>
+      <h1 class="page-hero-title">Why <span>Vakeshwar?</span></h1>
+      <p class="page-hero-sub">Six compelling reasons manufacturers across Maharashtra choose us for their machining requirements.</p>
+    </div>
+  </section>
+
+  <!-- STATEMENT -->
+  <section class="section why-statement">
+    <div class="container">
+      <div class="statement-inner reveal">
+        <blockquote>"We don't just machine parts —<br/>we deliver <span>precision</span> and <span>trust</span>."</blockquote>
+        <p>At Vakeshwar Industries, we understand that choosing a machining partner is not just about price — it's about capability, reliability, communication, and consistent quality. Here's why our clients keep coming back and referring us to others.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADVANTAGES -->
+  <section class="section advantages-section">
+    <div class="container">
+      <div class="section-label reveal">— OUR ADVANTAGES</div>
+      <h2 class="section-title reveal">6 Reasons to <span class="accent">Choose Us</span></h2>
+
+      <div class="adv-card reveal">
+        <div class="adv-left"><div class="adv-icon"><i class="fas fa-medal"></i></div><div class="adv-num">01</div></div>
+        <div class="adv-content">
+          <h3>Uncompromising Quality</h3>
+          <p>Quality is not an afterthought at Vakeshwar Industries — it is built into every step of our machining process. From tool selection and cutting parameter setup to in-process measurements and final inspection, we ensure every component meets your dimensional and functional requirements before it is dispatched.</p>
+          <p>We believe that a single defective part that reaches your assembly line costs far more than any savings from a rushed or careless process. Our commitment to quality protects your production schedules and your reputation.</p>
+          <div class="adv-points">
+            <span class="adv-point"><i class="fas fa-check-circle"></i> In-process measurement</span>
+            <span class="adv-point"><i class="fas fa-check-circle"></i> Pre-dispatch inspection</span>
+            <span class="adv-point"><i class="fas fa-check-circle"></i> Dimensional accuracy</span>
+            <span class="adv-point"><i class="fas fa-check-circle"></i> Surface finish control</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="adv-card reveal">
+        <div class="adv-left"><div class="adv-icon"><i class="fas fa-user-hard-hat"></i></div><div class="adv-num">02</div></div>
+        <div class="adv-content">
+          <h3>Skilled & Experienced Operators</h3>
+          <p>Our machinists are not just machine operators — they are craftsmen with hands-on experience across VMC, lathe, and drilling operations. They understand materials, tooling, cutting conditions, and the critical importance of setup accuracy.</p>
+          <p>Experienced operators reduce scrap rates, catch issues early, and bring practical problem-solving to every job — ensuring that your parts are produced correctly the first time.</p>
+          <div class="adv-points">
+            <span class="adv-point"><i class="fas fa-check-circle"></i> VMC / CNC Programming</span>
+            <span class="adv-point"><i class="fas fa-check-circle"></i> Lathe Expertise</span>
+            <span class="adv-point"><i class="fas fa-check-circle"></i> Low Scrap Rates</span>
+            <span class="adv-point"><i class="fas fa-check-circle"></i> Problem-Solving Capability</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="adv-card reveal">
+        <div class="adv-left"><div class="adv-icon"><i class="fas fa-robot"></i></div><div class="adv-num">03</div></div>
+        <div class="adv-content">
+          <h3>Modern, Well-Maintained Machinery</h3>
+          <p>We invest in maintaining our equipment in peak condition. A well-maintained machine is a precise machine. Our VMC, lathes, and drilling machine are regularly serviced to ensure spindle accuracy, slide condition, and overall machine rigidity that directly affects part quality.</p>
+          <p>Modern machinery also means we can take on complex jobs that older, worn equipment simply cannot handle to the required standard.</p>
+          <div class="adv-points">
+            <span class="adv-point"><i class="fas fa-check-circle"></i> Regular Machine Servicing</span>
+            <span class="adv-point"><i class="fas fa-check-circle"></i> CNC VMC Available</span>
+            <span class="adv-point"><i class="fas fa-check-circle"></i> Well-Maintained Lathes</span>
+            <span class="adv-point"><i class="fas fa-check-circle"></i> 5 Machines in Total</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="adv-card reveal">
+        <div class="adv-left"><div class="adv-icon"><i class="fas fa-clock"></i></div><div class="adv-num">04</div></div>
+        <div class="adv-content">
+          <h3>Timely Delivery — Every Time</h3>
+          <p>We understand that late deliveries can halt your production line. At Vakeshwar Industries, we commit to delivery timelines realistically at the time of quotation and plan our machining schedules accordingly.</p>
+          <p>We communicate proactively if anything changes, and we prioritize urgent jobs where possible. Our clients know they can rely on us when production timelines are critical.</p>
+          <div class="adv-points">
+            <span class="adv-point"><i class="fas fa-check-circle"></i> Realistic Lead Times</span>
+            <span class="adv-point"><i class="fas fa-check-circle"></i> Proactive Communication</span>
+            <span class="adv-point"><i class="fas fa-check-circle"></i> Urgent Job Capability</span>
+            <span class="adv-point"><i class="fas fa-check-circle"></i> Schedule Planning</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="adv-card reveal">
+        <div class="adv-left"><div class="adv-icon"><i class="fas fa-tags"></i></div><div class="adv-num">05</div></div>
+        <div class="adv-content">
+          <h3>Competitive & Transparent Pricing</h3>
+          <p>We provide fair, competitive pricing with full transparency — no hidden charges, no surprise invoices. Our quotes are detailed and accurate, allowing you to plan your costs confidently.</p>
+          <p>Being located in the MIDC industrial zone means we have access to efficient supply chains and can pass cost advantages on to our customers. We believe in building long-term partnerships, not just one-time transactions.</p>
+          <div class="adv-points">
+            <span class="adv-point"><i class="fas fa-check-circle"></i> No Hidden Charges</span>
+            <span class="adv-point"><i class="fas fa-check-circle"></i> Detailed Quotations</span>
+            <span class="adv-point"><i class="fas fa-check-circle"></i> Competitive Rates</span>
+            <span class="adv-point"><i class="fas fa-check-circle"></i> Long-term Partnership Focus</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="adv-card reveal">
+        <div class="adv-left"><div class="adv-icon"><i class="fas fa-map-pin"></i></div><div class="adv-num">06</div></div>
+        <div class="adv-content">
+          <h3>Prime Industrial Location — 5 Star MIDC</h3>
+          <p>Our facility is situated inside <strong>5 Star MIDC Kagal, Kolhapur</strong> — one of Maharashtra's most well-developed industrial zones. This means excellent infrastructure, reliable power supply, and easy access for material delivery and part collection.</p>
+          <p>Kolhapur is a major engineering and manufacturing hub, putting us in close proximity to many OEMs, tier-1 and tier-2 suppliers, and industrial clients across the region.</p>
+          <div class="adv-points">
+            <span class="adv-point"><i class="fas fa-check-circle"></i> 5 Star MIDC Infrastructure</span>
+            <span class="adv-point"><i class="fas fa-check-circle"></i> Kolhapur Engineering Hub</span>
+            <span class="adv-point"><i class="fas fa-check-circle"></i> Easy Logistics Access</span>
+            <span class="adv-point"><i class="fas fa-check-circle"></i> Reliable Power Supply</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON -->
+  <section class="section compare-section">
+    <div class="container">
+      <div class="section-label reveal">— HOW WE COMPARE</div>
+      <h2 class="section-title reveal">Vakeshwar vs <span class="accent">Alternatives</span></h2>
+      <div class="compare-wrap reveal">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th class="feature">Feature</th>
+              <th class="us">✓ Vakeshwar Industries</th>
+              <th class="them">Typical Alternatives</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="feature-name">CNC/VMC Capability</td>
+              <td class="us-val"><i class="fas fa-check-circle check"></i> VMC Available</td>
+              <td class="them-val"><i class="fas fa-times-circle cross"></i> Manual Only</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Quality Inspection</td>
+              <td class="us-val"><i class="fas fa-check-circle check"></i> Pre-dispatch check</td>
+              <td class="them-val"><i class="fas fa-times-circle cross"></i> Inconsistent</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Delivery Reliability</td>
+              <td class="us-val"><i class="fas fa-check-circle check"></i> Committed timelines</td>
+              <td class="them-val"><i class="fas fa-times-circle cross"></i> Frequent delays</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Communication</td>
+              <td class="us-val"><i class="fas fa-check-circle check"></i> Proactive updates</td>
+              <td class="them-val"><i class="fas fa-times-circle cross"></i> Hard to reach</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Location</td>
+              <td class="us-val"><i class="fas fa-check-circle check"></i> 5 Star MIDC Kagal</td>
+              <td class="them-val">Varies</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Transparent Pricing</td>
+              <td class="us-val"><i class="fas fa-check-circle check"></i> Clear quotations</td>
+              <td class="them-val"><i class="fas fa-times-circle cross"></i> Hidden charges</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Multiple Lathe Sizes</td>
+              <td class="us-val"><i class="fas fa-check-circle check"></i> Big + Small Lathes</td>
+              <td class="them-val"><i class="fas fa-times-circle cross"></i> Limited range</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUMBERS -->
+  <section class="section numbers-section">
+    <div class="numbers-bg"></div>
+    <div class="container" style="position:relative;z-index:1;">
+      <div class="section-label reveal center">— BY THE NUMBERS</div>
+      <h2 class="section-title center reveal">Our <span class="accent">Commitment</span> in Numbers</h2>
+      <div class="numbers-grid reveal">
+        <div class="num-item">
+          <span class="num-val">5</span>
+          <span class="num-label">Machines</span>
+          <p class="num-desc">VMC, Lathes & Drilling for comprehensive capability</p>
+        </div>
+        <div class="num-item">
+          <span class="num-val">100%</span>
+          <span class="num-label">Quality Focus</span>
+          <p class="num-desc">Every component inspected before dispatch</p>
+        </div>
+        <div class="num-item">
+          <span class="num-val">2</span>
+          <span class="num-label">Key Contacts</span>
+          <p class="num-desc">Experienced directors reachable directly</p>
+        </div>
+        <div class="num-item">
+          <span class="num-val">5★</span>
+          <span class="num-label">MIDC Zone</span>
+          <p class="num-desc">Premium industrial infrastructure in Kolhapur</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS PLACEHOLDER -->
+  <section class="section testimonial-section">
+    <div class="container">
+      <div class="section-label reveal">— CLIENT FEEDBACK</div>
+      <h2 class="section-title center reveal">What Clients <span class="accent">Say</span></h2>
+      <div class="test-placeholder reveal">
+        <i class="fas fa-comments"></i>
+        <h3>Client Testimonials — Coming Soon</h3>
+        <p>We're collecting feedback from our valued clients. Check back soon for testimonials from manufacturers and OEMs we've worked with across Maharashtra.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section why-cta">
+    <div class="container">
+      <div class="cta-banner reveal">
+        <div class="cta-text">
+          <h3>Convinced? <span>Let's Work Together.</span></h3>
+          <p>Contact us today to discuss your machining requirements and experience the Vakeshwar difference.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="contact.html" class="btn-primary">Contact Us <i class="fas fa-arrow-right"></i></a>
+          <a href="services.html" class="btn-ghost">Our Services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-top"><div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo"><span class="logo-v">V</span><span class="logo-text">AKESHWAR<br><small>INDUSTRIES</small></span></div>
+        <p>Precision engineering and machining solutions from the heart of Kolhapur's industrial corridor.</p>
+        <div class="footer-social">
+          <a href="mailto:Vakeshwarindustries99@gmail.com"><i class="fas fa-envelope"></i></a>
+          <a href="tel:7744801616"><i class="fas fa-phone-alt"></i></a>
+        </div>
+      </div>
+      <div class="footer-links"><h4>Quick Links</h4><ul>
+        <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li>
+        <li><a href="machinery.html">Machinery</a></li><li><a href="services.html">Services</a></li>
+        <li><a href="why-us.html">Why Us</a></li><li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div class="footer-services"><h4>Services</h4><ul>
+        <li>CNC / VMC Machining</li><li>Lathe Turning</li><li>Precision Machining</li>
+        <li>Drilling & Fabrication</li><li>Custom Components</li><li>Reverse Engineering</li>
+      </ul></div>
+      <div class="footer-contact"><h4>Contact</h4>
+        <p><i class="fas fa-map-marker-alt"></i> Plot No-A-250, 5 Star MIDC Kagal, Kolhapur – 416236</p>
+        <p><i class="fas fa-phone-alt"></i> <a href="tel:7744801616">+91 77448 01616</a></p>
+        <p><i class="fas fa-phone-alt"></i> <a href="tel:8398389999">+91 83983 89999</a></p>
+        <p><i class="fas fa-envelope"></i> <a href="mailto:Vakeshwarindustries99@gmail.com">Vakeshwarindustries99@gmail.com</a></p>
+        <p><i class="fas fa-file-invoice"></i> GST: 27HXKPK7797G1ZJ</p>
+      </div>
+    </div></div>
+    <div class="footer-bottom"><div class="container">
+      <p>&copy; 2025 Vakeshwar Industries. All Rights Reserved.</p>
+      <p class="footer-made">Precision Engineered in Maharashtra 🇮🇳</p>
+    </div></div>
+  </footer>
+  <button id="backToTop" class="back-to-top"><i class="fas fa-chevron-up"></i></button>
+  <script src="js/script.js"></script>
+</body>
+</html>
